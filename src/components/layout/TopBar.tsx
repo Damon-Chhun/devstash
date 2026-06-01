@@ -1,11 +1,32 @@
-import { Plus, Search, FolderPlus } from "lucide-react";
+"use client";
+
+import {
+  FolderPlus,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
+  Search,
+} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export function TopBar() {
+type TopBarProps = {
+  collapsed?: boolean;
+  mobileOpen?: boolean;
+  onMenuClick?: () => void;
+};
+
+export function TopBar({
+  collapsed = false,
+  mobileOpen = false,
+  onMenuClick,
+}: TopBarProps) {
+  const DesktopIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
+  const MobileIcon = mobileOpen ? PanelLeftClose : PanelLeftOpen;
   return (
-    <header className="flex h-14 items-center gap-2 border-b border-border bg-background px-3 sm:gap-4 sm:px-4">
-      <div className="flex items-center gap-2 lg:w-56 lg:pl-2">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:gap-4 sm:px-4">
+      <div className="flex items-center gap-2">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-bold">
           S
         </div>
@@ -13,6 +34,17 @@ export function TopBar() {
           DevStash
         </span>
       </div>
+
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Toggle sidebar"
+        onClick={onMenuClick}
+        className="shrink-0"
+      >
+        <DesktopIcon className="hidden size-4 lg:block" />
+        <MobileIcon className="size-4 lg:hidden" />
+      </Button>
 
       <div className="relative min-w-0 flex-1 sm:max-w-2xl">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

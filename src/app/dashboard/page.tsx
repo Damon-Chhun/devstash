@@ -1,12 +1,10 @@
 export default function DashboardPage() {
   return (
-    <>
-      <aside className="hidden w-56 shrink-0 border-r border-border p-6 lg:block xl:w-64">
-        <h2 className="text-lg font-semibold">Sidebar</h2>
-      </aside>
-      <main className="min-w-0 flex-1 p-4 sm:p-6">
-        <h2 className="text-lg font-semibold">Main</h2>
-      </main>
-    </>
+    <div>
+      <h1 className="text-2xl font-semibold">Dashboard</h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Your developer knowledge hub
+      </p>
+    </div>
   );
 }
